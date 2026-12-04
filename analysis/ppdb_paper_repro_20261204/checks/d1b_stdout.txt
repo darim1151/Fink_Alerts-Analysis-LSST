@@ -1,0 +1,50 @@
+{
+ "predictions_sha256": "993ebe5a4d0365c4ac080e998633fbfb7ec7a55584acf98bffd3569dba9f2237",
+ "amendment_sha256": "b9f319efbd3e416217b910660b8eb36898ae82a8346f7a7def0f3e6982d464fa",
+ "frozen_testable_but_lt2_usable_nights": 0,
+ "untestable_but_ge2_usable_nights": 0,
+ "by_group": {
+  "flare_R10": {
+   "testable": 8,
+   "median_persistence": 0.09307359307359307,
+   "q25": 0.041666666666666664,
+   "q75": 0.1713235294117647,
+   "objects_persistence_0": 2,
+   "objects_ge_0p5": 1
+  },
+  "red_u_other": {
+   "testable": 35,
+   "median_persistence": 0.5714285714285714,
+   "q25": 0.20995670995670995,
+   "q75": 0.8614718614718615,
+   "objects_persistence_0": 3,
+   "objects_ge_0p5": 18
+  },
+  "sn_cloud": {
+   "testable": 17,
+   "median_persistence": 1.0,
+   "q25": 0.5,
+   "q75": 1.0,
+   "objects_persistence_0": 3,
+   "objects_ge_0p5": 13
+  },
+  "sn_cloud_ext": {
+   "testable": 32,
+   "median_persistence": 1.0,
+   "q25": 0.0,
+   "q75": 1.0,
+   "objects_persistence_0": 11,
+   "objects_ge_0p5": 20
+  }
+ },
+ "P1_flare_median_lt_0p2": true,
+ "P2_sn_median_gt_0p5": true,
+ "P3_mannwhitney_p": 0.00847963176624738,
+ "P3_pass": true,
+ "amended_sn_all_testable": 49,
+ "P2_amended_sn_all_median_gt_0p5": true,
+ "sn_all_median_persistence": 1.0,
+ "P3_amended_mannwhitney_p": 0.014151307263262889,
+ "P3_amended_pass": false,
+ "P4_red_u_other_median_lt_0p2": false
+}

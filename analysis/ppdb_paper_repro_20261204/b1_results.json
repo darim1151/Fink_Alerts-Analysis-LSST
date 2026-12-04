@@ -1,0 +1,92 @@
+{
+ "fink_dia_alerts": 6311364,
+ "fink_objects": 3487175,
+ "paper_check": {
+  "unmatched": 722024,
+  "ge20": 8371,
+  "gt60": 3348
+ },
+ "delivered_dia_without_ppdb_object": 0,
+ "1_fink": {
+  "objects": 3487175,
+  "rows": 6311364,
+  "ge20": 8371,
+  "gt60": 3348,
+  "status": {
+   "pure": 3487175
+  },
+  "unmatched_lo": 722024,
+  "unmatched_hi": 722024
+ },
+ "2_ppdb_assoc_delivered": {
+  "objects": 3477007,
+  "rows": 6311364,
+  "ge20": 8359,
+  "gt60": 3360,
+  "status": {
+   "pure": 3475755,
+   "mixed": 1252
+  },
+  "unmatched_lo": 714508,
+  "unmatched_hi": 715760
+ },
+ "3_ppdb_all_rows": {
+  "objects": 3589672,
+  "rows": 6571267,
+  "ge20": 8465,
+  "gt60": 3400,
+  "status": {
+   "pure": 3475755,
+   "unknown": 112665,
+   "mixed": 1252
+  },
+  "unmatched_lo": 714508,
+  "unmatched_hi": 828425
+ },
+ "fig2a_band": {
+  "fink_dia": {
+   "g": 441795,
+   "i": 3178398,
+   "r": 1020964,
+   "u": 22479,
+   "y": 2208,
+   "z": 1645520
+  },
+  "fink_sso": {
+   "g": 88245,
+   "i": 397684,
+   "r": 118632,
+   "u": 3113,
+   "y": 2654,
+   "z": 180255
+  },
+  "ppdb_with_object": {
+   "g": 451914,
+   "i": 3259210,
+   "r": 1056039,
+   "u": 25634,
+   "y": 5215,
+   "z": 1773255
+  },
+  "ppdb_null_object": {
+   "g": 90407,
+   "i": 404664,
+   "r": 120010,
+   "u": 3280,
+   "y": 2823,
+   "z": 181781
+  }
+ },
+ "fig2c_positive": {
+  "fink": 3170955,
+  "ppdb": 3322545,
+  "ppdb_only": 151590
+ },
+ "snr_floor": {
+  "delivered_min_abs": 5.000000953674316,
+  "ppdb_only_min_abs": 5.000026226043701,
+  "ppdb_only_below5": 0,
+  "ppdb_only_negative_flux_share": 0.39779275391593366,
+  "delivered_negative_flux_share": 0.4421933872500034
+ }
+}

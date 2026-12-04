@@ -13,9 +13,10 @@ from ppdb_tap import query
 blob = (HERE / "checks/d_predictions_frozen.json").read_bytes()
 a = json.loads((HERE / "checks/d1a_results.json").read_text())
 assert hashlib.sha256(blob).hexdigest() == a["predictions_sha256"], "predictions changed after freezing"
-G = pd.read_csv(HERE / "tables/t_d_groups.csv")
+G = pd.read_csv(HERE / "tables/t_d_groups_amended.csv")
+amend = (HERE / "checks/d_predictions_amendment.json").read_bytes()
 out = HERE / "ppdb/d1"
-R = {"predictions_sha256": a["predictions_sha256"]}
+R = {"predictions_sha256": a["predictions_sha256"], "amendment_sha256": hashlib.sha256(amend).hexdigest()}
 
 
 def fetch(prefix, table, cols, ids):
@@ -71,6 +72,13 @@ if len(f) and len(sn):
     R["P3_pass"] = bool(p < 0.01)
 else:
     R["P3_pass"] = "untestable"
+sa = T[T.group.isin(["sn_cloud", "sn_cloud_ext"])].persistence
+R["amended_sn_all_testable"] = len(sa)
+R["P2_amended_sn_all_median_gt_0p5"] = bool(sa.median() > 0.5) if len(sa) else "untestable"
+R["sn_all_median_persistence"] = float(sa.median()) if len(sa) else None
+if len(f) and len(sa):
+    R["P3_amended_mannwhitney_p"] = float(mannwhitneyu(f, sa, alternative="less").pvalue)
+    R["P3_amended_pass"] = R["P3_amended_mannwhitney_p"] < 0.01
 w = T[T.group == "red_u_other"].persistence
 R["P4_red_u_other_median_lt_0p2"] = bool(w.median() < 0.2) if len(w) else "untestable"
 G.to_csv(HERE / "tables/t_d_scores.csv", index=False)

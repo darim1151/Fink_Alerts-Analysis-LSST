@@ -1,0 +1,174 @@
+{
+ "checked": 42,
+ "mismatches": {},
+ "values": {
+  "ppdb_rows": [
+   7374232,
+   7374232
+  ],
+  "both": [
+   7101947,
+   7101947
+  ],
+  "ppdb_only": [
+   272285,
+   272285
+  ],
+  "fink_only": [
+   0,
+   0
+  ],
+  "psfFlux_exact": [
+   7101947,
+   7101947
+  ],
+  "dia_object_different": [
+   131869,
+   131869
+  ],
+  "visits_visit_absent": [
+   114,
+   114
+  ],
+  "rows_visit_absent": [
+   215876,
+   215876
+  ],
+  "visits_partial": [
+   507,
+   507
+  ],
+  "rows_partial": [
+   955099,
+   955099
+  ],
+  "visits_complete": [
+   2896,
+   2896
+  ],
+  "rows_complete": [
+   6203257,
+   6203257
+  ],
+  "t1_2026-02_ppdb": [
+   1666103,
+   1666103
+  ],
+  "t1_2026-02_both": [
+   1629933,
+   1629933
+  ],
+  "t1_2026-03_ppdb": [
+   29160,
+   29160
+  ],
+  "t1_2026-03_both": [
+   28709,
+   28709
+  ],
+  "t1_2026-04_ppdb": [
+   88453,
+   88453
+  ],
+  "t1_2026-04_both": [
+   83371,
+   83371
+  ],
+  "t1_2026-05_ppdb": [
+   581857,
+   581857
+  ],
+  "t1_2026-05_both": [
+   486941,
+   486941
+  ],
+  "t1_2026-06_ppdb": [
+   1952194,
+   1952194
+  ],
+  "t1_2026-06_both": [
+   1838643,
+   1838643
+  ],
+  "t1_2026-07_ppdb": [
+   3056465,
+   3056465
+  ],
+  "t1_2026-07_both": [
+   3034350,
+   3034350
+  ],
+  "step3_objects": [
+   3589672,
+   3589672
+  ],
+  "step3_unmatched_pure": [
+   714508,
+   714508
+  ],
+  "step2_objects": [
+   3477007,
+   3477007
+  ],
+  "fig9c_ppdb_selected_all": [
+   2275,
+   2275
+  ],
+  "fig12_u_red_alerts": [
+   194,
+   194
+  ],
+  "fig12_u_red_objects": [
+   56,
+   56
+  ],
+  "fig12_u_R10_alerts": [
+   28,
+   28
+  ],
+  "fig12_g_red_alerts": [
+   32918,
+   32918
+  ],
+  "fig12_g_red_objects": [
+   10403,
+   10403
+  ],
+  "fig12_g_R10_alerts": [
+   35,
+   35
+  ],
+  "persistence_flare_R10_n": [
+   8,
+   8
+  ],
+  "persistence_flare_R10_median": [
+   0.093073593,
+   0.093073593
+  ],
+  "persistence_red_u_other_n": [
+   35,
+   35
+  ],
+  "persistence_red_u_other_median": [
+   0.571428571,
+   0.571428571
+  ],
+  "persistence_sn_cloud_n": [
+   17,
+   17
+  ],
+  "persistence_sn_cloud_median": [
+   1.0,
+   1.0
+  ],
+  "persistence_sn_cloud_ext_n": [
+   32,
+   32
+  ],
+  "persistence_sn_cloud_ext_median": [
+   1.0,
+   1.0
+  ]
+ }
+}

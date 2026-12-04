@@ -8,9 +8,20 @@ ZP = 31.4  # nJy -> AB
 DUST = ("Galactic bulge", "Galactic plane")
 
 
+def load_fink(columns=None):
+    """Fink extract with dia_object_id as exact nullable Int64. SSO rows have a null dia_object_id, so a plain
+    read_parquet converts the column to float64 and corrupts 18-digit IDs."""
+    F = pd.read_parquet(HERE / "arnor/a2_sources.parquet", columns=columns)
+    if columns is None or "dia_object_id" in columns:
+        F["dia_object_id"] = pd.read_parquet(HERE / "arnor/a2_sources.parquet", columns=["dia_object_id"],
+                                             dtype_backend="numpy_nullable")["dia_object_id"].astype("Int64")
+    return F
+
+
 def load():
     """PPDB window rows (with Fink columns where delivered) and the Fink per-object EDP2 table."""
     P = pd.read_parquet(HERE / "ppdb/a3_merged.parquet")
+    assert str(P.fink_dia_object_id.dtype) == "Int64", P.fink_dia_object_id.dtype
     O = pd.read_parquet(HERE / "arnor/a2_objects.parquet")
     O["dia_object_id"] = O.dia_object_id.astype("int64")
     return P, O

@@ -8,12 +8,12 @@ unknown or mixed status is bracketed (counted as matched / as unmatched).
 """
 import json
 import numpy as np, pandas as pd
-from common import HERE, load, inherit, wilson, ZP
+from common import HERE, load, load_fink, inherit, wilson, ZP
 
 P, O = load()
 R = {}
 dia_fink = P[P.in_fink & (P.fink_population == "DIA")]
-F = pd.read_parquet(HERE / "arnor/a2_sources.parquet", columns=["source_id", "dia_object_id", "population", "band",
+F = load_fink(columns=["source_id", "dia_object_id", "population", "band",
                                                                  "psf_flux", "psf_flux_err", "snr"])
 Fd = F[F.population == "DIA"]
 R["fink_dia_alerts"], R["fink_objects"] = len(Fd), int(Fd.dia_object_id.nunique())

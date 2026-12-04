@@ -1,0 +1,63 @@
+{
+ "set_counts": {
+  "both": 7101947,
+  "ppdb_only": 272285,
+  "fink_only": 0
+ },
+ "sso_crosstab": {
+  "ppdb_null_object": {
+   "DIA": 0,
+   "SSO": 790583
+  },
+  "ppdb_object": {
+   "DIA": 6311364,
+   "SSO": 0
+  }
+ },
+ "dia_object_different": 131869,
+ "visits": {
+  "complete": {
+   "visits": 2896,
+   "rows": 6203257,
+   "fink": 6203257
+  },
+  "partial": {
+   "visits": 507,
+   "rows": 955099,
+   "fink": 898690
+  },
+  "visit_absent": {
+   "visits": 114,
+   "rows": 215876,
+   "fink": 0
+  }
+ },
+ "ppdb_only_by_visit_status": {
+  "visit_absent": 215876,
+  "partial": 56409
+ },
+ "delay_h_quantiles": {
+  "delivered": [
+   0.0309,
+   0.0426,
+   0.0844
+  ],
+  "ppdb_only_partial_visit": [
+   0.0313,
+   0.0447,
+   1877.8128
+  ],
+  "ppdb_only_absent_visit": [
+   13.0824,
+   1670.2213,
+   1915.3364
+  ]
+ },
+ "max_delay_delivered_h": 0.32548087171744555,
+ "ppdb_only_later_than_any_delivered": 223914,
+ "utc_dates_with_rows": {
+  "ppdb": 68,
+  "fink": 68
+ },
+ "edge_rows_within_37s": 0
+}

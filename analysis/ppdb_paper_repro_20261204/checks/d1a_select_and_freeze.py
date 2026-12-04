@@ -7,7 +7,7 @@ Control (Fig. 10 blue cloud): resolved, 0 < (g - i)_EDP2 < 1.5, i band, R_i >= 1
 """
 import datetime as dt, hashlib, json, sys, warnings
 import numpy as np, pandas as pd
-from common import HERE, load, inherit
+from common import HERE, load, load_fink, inherit
 sys.path.insert(0, str(HERE))
 warnings.filterwarnings("ignore")
 from ppdb_tap import query
@@ -26,10 +26,10 @@ def rvals(rows, band):
 
 
 # --- Fink-side check of the paper numbers (12,809 u alerts; 169 alerts / 53 objects; 26 / 8) -----------------
-F = pd.read_parquet(HERE / "arnor/a2_sources.parquet")
+F = load_fink()
 F = F[F.population == "DIA"].rename(columns={"psf_flux": "psfFlux", "template_flux": "templateFlux",
                                               "template_flux_err": "templateFluxErr", "source_id": "diaSourceId"})
-F["dia_object_id"] = F.dia_object_id.astype("int64")
+F = F[F.dia_object_id.notna()].copy(); F["dia_object_id"] = F.dia_object_id.astype("int64")
 fu = rvals(F, "u").merge(O[["dia_object_id", "morph", "gi"]], on="dia_object_id")
 fu = fu[(fu.morph == 0) & fu.gi.notna()]
 red = fu[fu.gi > 2]

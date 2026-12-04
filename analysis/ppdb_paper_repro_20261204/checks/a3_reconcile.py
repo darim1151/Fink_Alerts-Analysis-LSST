@@ -6,15 +6,17 @@ Outputs: checks/a3_results.json, tables/*.csv, ppdb/a3_merged.parquet (PPDB rows
 import json
 from pathlib import Path
 import numpy as np, pandas as pd
+from common import load_fink
 
 HERE = Path(__file__).resolve().parents[1]
 R = {}
 P = pd.read_parquet(HERE / "ppdb/a1_diasource_window.parquet")
-F = pd.read_parquet(HERE / "arnor/a2_sources.parquet")
+F = load_fink()
 R["ppdb_rows"], R["fink_rows"] = len(P), len(F)
 assert P.diaSourceId.is_unique and F.source_id.is_unique
 F = F.rename(columns={"source_id": "diaSourceId"})
 F["diaSourceId"] = F.diaSourceId.astype("int64")
+# nullable Int64: a plain outer merge would turn 18-digit IDs into float64 and lose precision
 M = P.merge(F, on="diaSourceId", how="outer", indicator=True, validate="one_to_one")
 R["set_counts"] = M["_merge"].value_counts().rename(index={"left_only": "ppdb_only", "right_only": "fink_only"}).astype(int).to_dict()
 
@@ -42,11 +44,11 @@ for a, b in pairs:
 R["value_identity"] = ident
 
 # --- association and SSO split -----------------------------------------------------------------------------
-fobj = B.dia_object_id.astype("float")
 pnull = B.diaObjectId_null.astype(bool)
 R["sso_crosstab"] = pd.crosstab(B.population, pnull.map({True: "ppdb_null_object", False: "ppdb_object"})).to_dict()
 dia = B[(B.population == "DIA") & ~pnull]
-R["dia_object_same"] = int((dia.diaObjectId.astype("int64") == dia.dia_object_id.astype("int64")).sum())
+assert str(dia.dia_object_id.dtype) == "Int64" and str(dia.diaObjectId.dtype) == "int64"
+R["dia_object_same"] = int((dia.diaObjectId == dia.dia_object_id).sum())
 R["dia_object_different"] = int(len(dia) - R["dia_object_same"])
 R["dia_alerts_in_both_with_ppdb_object"] = int(len(dia))
 

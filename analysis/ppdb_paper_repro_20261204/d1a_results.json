@@ -1,0 +1,52 @@
+{
+ "fink_check": {
+  "u_unresolved": 12809,
+  "u_unresolved_Rpos": 12809,
+  "red_alerts": 169,
+  "red_objects": 53,
+  "red_R10_alerts": 26,
+  "red_R10_objects": 8
+ },
+ "ppdb_u": {
+  "unresolved": 14271,
+  "red_alerts": 194,
+  "red_objects": 56,
+  "red_ppdb_only_rows": 25,
+  "R10_alerts": 28,
+  "R10_objects": 8,
+  "max_R": 41.268682283848065
+ },
+ "ppdb_g": {
+  "unresolved": 242917,
+  "red_alerts": 32918,
+  "red_objects": 10403,
+  "red_ppdb_only_rows": 575,
+  "R10_alerts": 35,
+  "R10_objects": 17,
+  "max_R": 1351.3645096586843
+ },
+ "sn_cloud_objects": 850,
+ "groups": {
+  "sn_cloud": 300,
+  "red_u_other": 48,
+  "flare_R10": 8
+ },
+ "testable": {
+  "flare_R10": {
+   "n": 8,
+   "testable": 8,
+   "any_forced": 8
+  },
+  "red_u_other": {
+   "n": 48,
+   "testable": 35,
+   "any_forced": 37
+  },
+  "sn_cloud": {
+   "n": 300,
+   "testable": 17,
+   "any_forced": 219
+  }
+ },
+ "predictions_sha256": "993ebe5a4d0365c4ac080e998633fbfb7ec7a55584acf98bffd3569dba9f2237"
+}

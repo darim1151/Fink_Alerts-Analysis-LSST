@@ -9,6 +9,7 @@ import duckdb
 
 H = Path(__file__).resolve().parents[1]
 db = duckdb.connect()
+db.execute("SET TimeZone = 'UTC'")  # strftime on timestamps must not use the Mac's local zone
 db.execute(f"CREATE VIEW p AS SELECT * FROM read_parquet('{H}/ppdb/a1_diasource_window.parquet')")
 db.execute(f"CREATE VIEW f AS SELECT * FROM read_parquet('{H}/arnor/a2_sources.parquet')")
 db.execute(f"CREATE VIEW o AS SELECT * FROM read_parquet('{H}/arnor/a2_objects.parquet')")
@@ -70,6 +71,20 @@ for b in "ug":
     chk(f"fig12_{b}_red_alerts", r[0], D[f"ppdb_{b}"]["red_alerts"])
     chk(f"fig12_{b}_red_objects", r[1], D[f"ppdb_{b}"]["red_objects"])
     chk(f"fig12_{b}_R10_alerts", r[2], D[f"ppdb_{b}"]["R10_alerts"])
+# Stage D persistence from the saved forced photometry, in SQL
+Dr = json.loads((H / "checks/d1b_results.json").read_text())
+db.execute(f"CREATE VIEW fs AS SELECT * FROM read_parquet('{H}/ppdb/d1/forced_flux.parquet')")
+db.execute(f"CREATE VIEW g AS SELECT * FROM read_csv('{H}/tables/t_d_groups_amended.csv', types={{'diaObjectId': 'BIGINT'}})")
+per = q("""WITH nb AS (SELECT diaObjectId, floor(midpointMjdTai - 0.5) night, band,
+      sum(psfFlux / psfFluxErr^2) / sqrt(sum(1 / psfFluxErr^2)) snr FROM fs
+      WHERE isfinite(psfFlux) AND isfinite(psfFluxErr) AND psfFluxErr > 0 GROUP BY ALL),
+    nn AS (SELECT diaObjectId, night, max(snr) s FROM nb GROUP BY ALL),
+    x AS (SELECT g.diaObjectId, g."group" grp, count(*) n, avg((s >= 3)::INT) pers FROM g JOIN nn USING (diaObjectId)
+      WHERE abs(night - g.peak_night) BETWEEN 1 AND 30 AND g.testable GROUP BY ALL)
+    SELECT grp, count(*), median(pers) FROM x GROUP BY grp ORDER BY grp""")
+for grp, n, med in per:
+    chk(f"persistence_{grp}_n", n, Dr["by_group"][grp]["testable"])
+    chk(f"persistence_{grp}_median", round(med, 9), round(Dr["by_group"][grp]["median_persistence"], 9))
 bad = {k: (got[k], want[k]) for k in got if got[k] != want[k]}
 (H / "checks/f1_recount.json").write_text(json.dumps({"checked": len(got), "mismatches": bad,
                                                        "values": {k: [got[k], want[k]] for k in got}}, indent=1, default=str))

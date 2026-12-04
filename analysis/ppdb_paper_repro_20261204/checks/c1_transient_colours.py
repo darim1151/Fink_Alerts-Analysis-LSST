@@ -3,14 +3,14 @@ from PPDB rows grouped by PPDB diaObjectId. Field (bulge/plane exclusion) and ED
 """
 import json
 import numpy as np, pandas as pd
-from common import HERE, load, inherit, same_night_colours, in_locus, wilson, DUST
+from common import HERE, load, load_fink, inherit, same_night_colours, in_locus, wilson, DUST
 
 P, O = load()
 R = {}
-F = pd.read_parquet(HERE / "arnor/a2_sources.parquet")
+F = load_fink()
 F = F[F.population == "DIA"].rename(columns={"source_id": "diaSourceId", "observation_mjd_tai": "midpointMjdTai",
                                               "psf_flux": "psfFlux", "psf_flux_err": "psfFluxErr"})
-F["dia_object_id"] = F.dia_object_id.astype("int64")
+F = F[F.dia_object_id.notna()].copy(); F["dia_object_id"] = F.dia_object_id.astype("int64")
 Ofield = O.set_index("dia_object_id")
 
 # --- Fink side: find the variant that reproduces the paper -----------------------------------------------------
